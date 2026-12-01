@@ -12,4 +12,16 @@ export const projects = [
     demo: '',
     status: 'En progreso',
   },
+  {
+    name: 'Peletera Demo',
+    slug: 'peletera-demo',
+    description: 'Landing page demo para peletera con contacto por WhatsApp.',
+    problem: 'Presentar servicios y abrir WhatsApp con mensaje prellenado.',
+    myRole: 'Diseño, estructura, React, CSS y contacto WhatsApp.',
+    technologies: ['React', 'Vite', 'CSS', 'GitHub'],
+    learned: 'Landing page sencilla y contacto wa.me sin envío automático.',
+    repo: 'https://github.com/FreddySiik/peletera-demo',
+    demo: '',
+    status: 'Demo',
+  },
 ]
