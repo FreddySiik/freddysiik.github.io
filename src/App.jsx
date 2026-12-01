@@ -1,11 +1,14 @@
 import { projects } from './data/projects.js'
+import { experience, education, skills } from './data/experience.js'
+import logoUrl from './assets/logo-freddysiik.png'
 
 const PROFILE = {
-  name: 'Jesus Alfredo Navarrete Perez',
+  name: 'Jesús Alfredo Navarrete Pérez',
   alias: 'FreddySiik',
-  title: 'Desarrollador React en formación',
+  title: 'Desarrollador Full Stack · React',
   email: 'jesusalfredonavarreteperez@gmail.com',
   github: 'https://github.com/FreddySiik',
+  linkedin: 'https://linkedin.com/in/jesusanavarrete',
 }
 
 export default function App() {
@@ -18,14 +21,18 @@ export default function App() {
       <header className="site-header">
         <nav className="nav" aria-label="Navegación principal">
           <a className="brand" href="#inicio" aria-label={`Inicio, ${PROFILE.alias}`}>
-            <span className="brand-mark" aria-hidden="true">
-              FS
-            </span>
+            <img className="brand-logo" src={logoUrl} alt="" width="40" height="40" />
             <span>{PROFILE.alias}</span>
           </a>
           <ul className="nav-links">
             <li>
               <a href="#sobre-mi">Sobre mí</a>
+            </li>
+            <li>
+              <a href="#experiencia">Experiencia</a>
+            </li>
+            <li>
+              <a href="#educacion">Educación</a>
             </li>
             <li>
               <a href="#proyectos">Proyectos</a>
@@ -41,14 +48,14 @@ export default function App() {
         <section id="inicio" className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div>
-              <p className="eyebrow">Portafolio · React · GitHub Pages</p>
+              <p className="eyebrow">Portafolio · React · Full Stack · GitHub Pages</p>
               <h1 id="hero-title">{PROFILE.name}</h1>
-              <p className="hero-alias">También: {PROFILE.alias}</p>
+              <p className="social-handle">FreddySiik</p>
               <p className="hero-subtitle">{PROFILE.title}</p>
               <p className="hero-text">
-                Construyo un portafolio honesto mientras aprendo y creo proyectos
-                pequeños con React. Busco oportunidades de empleo y proyectos
-                freelance donde pueda aprender, aportar y entregar código claro.
+                Desarrollo aplicaciones web con React, JavaScript, .NET/C#, SQL y
+                APIs REST. Experiencia en plataformas educativas, retail, energía,
+                finanzas y equipos de desarrollo.
               </p>
               <div className="hero-actions">
                 <a className="button primary" href="#proyectos">
@@ -68,19 +75,19 @@ export default function App() {
               <dl>
                 <div>
                   <dt>Enfoque</dt>
-                  <dd>Frontend con React</dd>
+                  <dd>React + Full Stack</dd>
                 </div>
                 <div>
-                  <dt>Nivel honesto</dt>
-                  <dd>En formación / junior</dd>
+                  <dt>Stack</dt>
+                  <dd>React · .NET/C# · SQL</dd>
+                </div>
+                <div>
+                  <dt>Experiencia</dt>
+                  <dd>Productos reales, equipos y APIs</dd>
                 </div>
                 <div>
                   <dt>Objetivo</dt>
-                  <dd>Empleo, clientes y aprender</dd>
-                </div>
-                <div>
-                  <dt>Estado</dt>
-                  <dd>Construyendo proyectos públicos</dd>
+                  <dd>Empleo y proyectos freelance</dd>
                 </div>
               </dl>
             </aside>
@@ -90,42 +97,86 @@ export default function App() {
         <section id="sobre-mi" className="section" aria-labelledby="sobre-mi-title">
           <div className="container narrow">
             <p className="eyebrow">Sobre mí</p>
-            <h2 id="sobre-mi-title">Aprendo construyendo y muestro el proceso</h2>
+            <h2 id="sobre-mi-title">Desarrollador full stack con enfoque en React</h2>
             <p>
-              Soy {PROFILE.name}. Trabajo principalmente con React y estoy
-              reforzando JavaScript, estructura de componentes, consumo de APIs,
-              enrutamiento, estilos, accesibilidad básica y despliegue.
+              Soy {PROFILE.name}. Trabajo con React, Redux, JavaScript, .NET/C#,
+              Java, SQL, APIs, bases de datos, integraciones, Scrum y Agile.
             </p>
             <p>
-              No voy a inventar experiencia laboral. Este sitio es mi primer
-              portafolio público y sirve para mostrar proyectos reales, código
-              ordenado, lo que aprendí y lo que todavía estoy mejorando.
+              Desarrollo interfaces claras, código mantenible y documentación
+              técnica. Busco empleo y proyectos freelance.
             </p>
-            <ul className="skills" aria-label="Habilidades que estoy desarrollando">
-              <li>React</li>
-              <li>JavaScript</li>
-              <li>Vite</li>
-              <li>Git / GitHub</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Consumo de APIs</li>
-              <li>Responsive design</li>
+
+            <ul className="skills" aria-label="Habilidades">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
             </ul>
           </div>
         </section>
 
-        <section id="proyectos" className="section section-muted" aria-labelledby="proyectos-title">
+        <section id="experiencia" className="section section-muted" aria-labelledby="experiencia-title">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Experiencia</p>
+                <h2 id="experiencia-title">Experiencia</h2>
+              </div>
+            </div>
+
+            <div className="projects-grid experience-list">
+              {experience.map((job) => (
+                <article className="project-card" key={`${job.company}-${job.period}`}>
+                  <div className="project-meta">
+                    <span className="badge">{job.role}</span>
+                    <span>{job.period}</span>
+                  </div>
+                  <h3>{job.company}</h3>
+                  <p className="project-description">{job.location}</p>
+                  <p>{job.summary}</p>
+                  <ul className="compact-list">
+                    {job.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="technologies">
+                    <strong>Tecnologías:</strong> {job.technologies.join(' · ')}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+          </div>
+        </section>
+
+        <section id="educacion" className="section" aria-labelledby="educacion-title">
+          <div className="container narrow">
+            <h2 id="educacion-title">Educación</h2>
+
+            <div className="education-list">
+              {education.map((item) => (
+                <article className="education-item" key={item.degree}>
+                  <p className="education-period">{item.period}</p>
+                  <h3>{item.degree}</h3>
+                  <p>{item.school}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="languages-block">
+              <h3>Idiomas</h3>
+              <p>Español nativo; inglés B2/C1 / professional working proficiency.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="proyectos" className="section" aria-labelledby="proyectos-title">
           <div className="container">
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Proyectos</p>
-                <h2 id="proyectos-title">Casos simples, reales y mejorables</h2>
+                <h2 id="proyectos-title">Proyectos</h2>
               </div>
-              <p>
-                Empiezo con este portafolio y voy sumando mini-proyectos
-                terminados. Aquí no hay relleno: si no hay demo o repo público,
-                queda marcado.
-              </p>
             </div>
 
             <div className="projects-grid">
@@ -175,21 +226,23 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contacto" className="section" aria-labelledby="contacto-title">
+        <section id="contacto" className="section section-muted" aria-labelledby="contacto-title">
           <div className="container narrow contact">
             <p className="eyebrow">Contacto</p>
-            <h2 id="contacto-title">¿Hablamos?</h2>
+            <h2 id="contacto-title">Contacto</h2>
             <p>
-              Si tienes una oportunidad, un proyecto pequeño o feedback sobre mi
-              código, escríbeme. Prefiero claridad sobre expectativas y honestidad
-              sobre mi nivel actual.
+              Disponible para empleo y proyectos freelance. Escríbeme para
+              conversar sobre una oportunidad, un proyecto o feedback sobre código.
             </p>
             <div className="contact-actions">
               <a className="button primary" href={`mailto:${PROFILE.email}`}>
                 {PROFILE.email}
               </a>
               <a className="button secondary" href={PROFILE.github} target="_blank" rel="noreferrer">
-                Ver GitHub
+                GitHub
+              </a>
+              <a className="button ghost" href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
               </a>
             </div>
           </div>

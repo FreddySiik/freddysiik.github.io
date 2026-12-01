@@ -1,10 +1,12 @@
 # Portafolio React
 
-Portafolio personal de **Jesus Alfredo Navarrete Perez** (`FreddySiik`), construido con **React + Vite** y listo para publicar en **GitHub Pages**.
+Portafolio personal de **Jesús Alfredo Navarrete Pérez** (`FreddySiik`), construido con **React + Vite** y listo para publicar en **GitHub Pages**.
 
-- Honesto: no inventa experiencia laboral ni proyectos públicos.
-- Simple: una sola página, sin librerías extra.
-- Preparado para sumar mini-proyectos reales en `src/data/projects.js`.
+- Título visible: **Desarrollador Full Stack · React**.
+- No usa etiquetas tipo senior, lead o tech lead.
+- No inventa experiencia laboral, repos públicos, demos, LinkedIn, teléfono ni datos privados.
+- Experiencia profesional basada en CV; proyectos profesionales sin código público no tienen enlaces.
+- Proyecto público inicial: **Portafolio React**; pendiente remoto, demo, screenshot y más mini-proyectos.
 - `base: './'` para que los assets funcionen en GitHub Pages sin retocar rutas.
 
 ## Requisitos
@@ -54,20 +56,22 @@ git push -u origin main
 3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. El workflow `.github/workflows/deploy.yml` hace `npm ci`, `npm run build`, sube `dist/` y despliega.
 5. Revisa **Actions**. La primera publicación puede tardar un minuto o dos.
-6. Opcional: en **Settings → Pages → Custom domain**, pon tu dominio propio (por ejemplo `freddysiik.dev`) y sigue las instrucciones DNS. Activa **Enforce HTTPS**. `.dev` requiere HTTPS; GitHub Pages lo provee.
+6. Opcional: en **Settings → Pages → Custom domain**, pon tu dominio propio y sigue las instrucciones DNS. Activa **Enforce HTTPS**. No necesitas dominio propio para empezar.
 
 No necesitas `gh` CLI si creas el repo y empujas con Git con tu propia autenticación de GitHub. No pongas tokens ni contraseñas en archivos ni commits.
 
 ## Editar contenido
 
-- Perfil y enlaces básicos: `src/App.jsx`
+- Perfil y layout: `src/App.jsx`
 - Proyectos: `src/data/projects.js`
+- Experiencia, educación, certificaciones y skills: `src/data/experience.js`
 - Estilos: `src/styles.css`
 
 ## Pendientes honestos
 
 - Publicar remoto en GitHub y activar Pages.
 - Verificar que el usuario/repo `FreddySiik/freddysiik.github.io` esté disponible.
-- Añadir LinkedIn cuando tengas URL real.
+- Confirmar LinkedIn `linkedin.com/in/jesusanavarrete` antes de publicar si quieres dejarlo visible.
+- No publicar teléfono salvo que decidas incluirlo.
 - Añadir mini-proyectos terminados con repo público + demo + README.
-- Revisar accesibilidad y contenido antes de compartir.
+- Revisar accesibilidad, rendimiento y contenido antes de compartir.
