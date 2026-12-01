@@ -1,32 +1,29 @@
 # Portafolio React
 
-Portafolio personal de **Jesús Alfredo Navarrete Pérez** (`FreddySiik`), construido con **React + Vite** y listo para publicar en **GitHub Pages**.
+Portafolio personal de **Jesús Alfredo Navarrete Pérez** (`FreddySiik`).
+**Desarrollador Full Stack · React.**
 
-- Título visible: **Desarrollador Full Stack · React**.
-- Experiencia profesional basada en CV.
-- Proyecto público inicial: **Portafolio React**; pendiente remoto, demo, screenshot y más mini-proyectos.
-- `base: './'` para que los assets funcionen en GitHub Pages sin retocar rutas.
+Construido con React + Vite. Configurado para GitHub Pages.
+
+## Stack
+
+- React, Redux, JavaScript, HTML, CSS, Vite
+- .NET/C#, Java, SQL, PL/SQL, REST APIs
+- Git/GitHub, GitHub Pages, Scrum, Agile
 
 ## Requisitos
 
-- Node.js 20+ (local verificado con Node.js `v24.18.0`; el workflow usa Node `22` en GitHub Actions).
-- npm (local verificado con `npm.cmd` `11.18.0`).
+- Node.js 20+. Local: Node.js `v24.18.0`.
+- npm. Local: `11.18.0`.
 - Git.
 
-## Desarrollo local
+En Windows PowerShell, usa `npm.cmd`.
 
-En PowerShell en Windows, usa `npm.cmd` si `npm` está bloqueado por política de ejecución:
+## Desarrollo local
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
-```
-
-En otras shells:
-
-```bash
-npm install
-npm run dev
 ```
 
 ## Build
@@ -38,32 +35,41 @@ npm.cmd run preview
 
 Salida estática en `dist/`.
 
-## Publicar en GitHub Pages
+## GitHub Pages
 
-1. Crea en GitHub un repo **vacío** llamado `freddysiik.github.io` con usuario `FreddySiik`.
-   - Recomendado para sitio de usuario: URL `https://freddysiik.github.io`.
-2. Si el repo local todavía no tiene remoto:
+Repo: `https://github.com/FreddySiik/freddysiik.github.io`
+Sitio: `https://freddysiik.github.io`
 
-```bash
+```powershell
 git branch -M main
 git remote add origin https://github.com/FreddySiik/freddysiik.github.io.git
 git push -u origin main
 ```
 
-3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. El workflow `.github/workflows/deploy.yml` hace `npm ci`, `npm run build`, sube `dist/` y despliega.
-5. Revisa **Actions**. La primera publicación puede tardar un minuto o dos.
+GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Workflow: `.github/workflows/deploy.yml`.
+
+- `npm ci`
+- `npm run build`
+- `dist/`
+- `actions/upload-pages-artifact`
+- `actions/deploy-pages`
 
 ## Editar contenido
 
 - Perfil y layout: `src/App.jsx`
 - Proyectos: `src/data/projects.js`
-- Experiencia, educación, certificaciones y skills: `src/data/experience.js`
+- Experiencia, educación, idiomas y skills: `src/data/experience.js`
 - Estilos: `src/styles.css`
+- Logo: `src/assets/logo-freddysiik.png`
+- Página: `index.html`
 
 ## Pendientes
 
-- Publicar remoto en GitHub y activar Pages.
-- Verificar que el usuario/repo `FreddySiik/freddysiik.github.io` esté disponible.
-- Añadir mini-proyectos terminados con repo público + demo + README.
-- Revisar accesibilidad, rendimiento y contenido antes de compartir.
+- Activar GitHub Pages con GitHub Actions y verificar `https://freddysiik.github.io`.
+- Confirmar LinkedIn `linkedin.com/in/jesusanavarrete`.
+- No publicar teléfono.
+- Agregar proyectos con repo público, demo y README.
+- Revisar accesibilidad, rendimiento y contenido.
+- Comprimir `src/assets/logo-freddysiik.png`.
